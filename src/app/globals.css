@@ -84,5 +84,10 @@ body {
   }
   body {
     @apply bg-background text-foreground;
+    background-image: url('https://upload.wikimedia.org/wikipedia/en/9/93/Burj_Khalifa.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
   }
 }
