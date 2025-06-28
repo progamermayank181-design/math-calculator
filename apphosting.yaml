@@ -4,4 +4,20 @@
 runConfig:
   # Increase this value if you'd like to automatically spin up
   # more instances in response to increased traffic.
-  maxInstances: 1
+  maxInstances: 10
+  
+  # The amount of CPU to allocate to a container instance. 
+  # 1 CPU is a good default for a production app.
+  cpu: 1
+  
+  # The amount of memory to allocate to a container instance.
+  # 512 MiB is a good default for a production app.
+  memoryMiB: 512
+
+# The build and start commands are usually inferred for Next.js apps.
+# You can uncomment and customize them if needed.
+#
+# build:
+#   command: 'npm run build'
+# start:
+#   command: 'npm run start'
