@@ -14,8 +14,10 @@ export function Calculator() {
   const [hint, setHint] = useState<string | null>(null);
   const [isHintLoading, startHintTransition] = useTransition();
   const { toast } = useToast();
+  const hintsDisabled = process.env.NEXT_PUBLIC_HINTS_DISABLED === 'true';
 
   const handleHint = () => {
+    if (hintsDisabled) return;
     startHintTransition(async () => {
       if (displayValue && displayValue !== '0' && displayValue !== 'Error') {
         try {
@@ -118,12 +120,13 @@ export function Calculator() {
       </div>
       <CardContent>
         <div className="grid grid-cols-4 gap-2">
-          {buttons.map((button, index) => 
+          {buttons.map((button) => 
             button.isHint ? (
               <Popover key={button.value} onOpenChange={(open) => !open && setHint(null)}>
                 <PopoverTrigger asChild>
                   <Button
                     onClick={handleHint}
+                    disabled={hintsDisabled}
                     variant="default"
                     className={cn("text-2xl h-16 w-full active:scale-95 transition-transform", button.className)}
                     aria-label="Get a hint"
@@ -136,7 +139,11 @@ export function Calculator() {
                     <div className="space-y-2">
                       <h4 className="font-medium leading-none font-headline">Math Hint</h4>
                       <p className="text-sm text-muted-foreground">
-                        {isHintLoading ? "Thinking of a hint..." : hint || "Click the hint button for a suggestion."}
+                        {hintsDisabled
+                          ? 'The hint feature is currently unavailable.'
+                          : isHintLoading
+                          ? 'Thinking of a hint...'
+                          : hint || 'Click the hint button for a suggestion.'}
                       </p>
                     </div>
                   </div>
