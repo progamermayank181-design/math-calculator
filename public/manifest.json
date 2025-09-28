@@ -1,0 +1,21 @@
+{
+  "name": "Math Magician",
+  "short_name": "MathMagician",
+  "description": "Your Magical AI-Powered Calculator",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#E9E4ED",
+  "theme_color": "#8833CC",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

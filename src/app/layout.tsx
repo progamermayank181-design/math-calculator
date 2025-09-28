@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster"
 export const metadata: Metadata = {
   title: 'Math Magician',
   description: 'Your Magical AI-Powered Calculator',
+  manifest: '/manifest.json',
 };
 
 export default function RootLayout({
