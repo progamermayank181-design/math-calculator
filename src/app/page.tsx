@@ -1,4 +1,5 @@
 import { Calculator } from '@/components/calculator';
+import { AdBanner } from '@/components/adsense';
 
 export default function Home() {
   return (
@@ -12,9 +13,7 @@ export default function Home() {
         </p>
       </div>
       <Calculator />
-      <div className="mt-8 w-full max-w-xs sm:max-w-sm p-4 text-center rounded-2xl bg-card/50 backdrop-blur-sm border-2 border-primary/10">
-        <p className="text-sm text-muted-foreground">Advertisement</p>
-      </div>
+      <AdBanner />
     </main>
   );
 }
