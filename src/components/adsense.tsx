@@ -1,40 +1,49 @@
 "use client";
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Card } from './ui/card';
 
 export function AdBanner() {
+  const adRef = useRef<HTMLDivElement>(null);
+  const adsterraScriptSrc = process.env.NEXT_PUBLIC_ADSTERRA_SCRIPT_SRC;
+
   useEffect(() => {
-    try {
-      // @ts-ignore
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch (err) {
-      console.error(err);
+    if (adsterraScriptSrc && adRef.current && adRef.current.children.length === 0) {
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.innerHTML = `
+        atOptions = {
+          'key' : '${process.env.NEXT_PUBLIC_ADSTERRA_KEY}',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      `;
+
+      const adScript = document.createElement('script');
+      adScript.type = 'text/javascript';
+      adScript.src = adsterraScriptSrc;
+      
+      adRef.current.innerHTML = '';
+      adRef.current.appendChild(script);
+      adRef.current.appendChild(adScript);
     }
-  }, []);
+  }, [adsterraScriptSrc]);
 
-  const adClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
-  const adSlot = process.env.NEXT_PUBLIC_ADSENSE_SLOT;
-
-  if (!adClient || !adSlot) {
+  if (!process.env.NEXT_PUBLIC_ADSTERRA_KEY || !adsterraScriptSrc) {
     return (
       <div className="mt-8 w-full max-w-xs sm:max-w-sm p-4 text-center rounded-2xl bg-card/50 backdrop-blur-sm border-2 border-primary/10">
         <p className="text-sm text-muted-foreground">Advertisement</p>
-        <p className="text-xs text-muted-foreground/50 mt-1">Ad client not configured</p>
+        <p className="text-xs text-muted-foreground/50 mt-1">Ad provider not configured</p>
       </div>
     );
   }
 
   return (
-    <Card className="mt-8 w-full max-w-xs sm:max-w-sm text-center rounded-2xl bg-card/50 backdrop-blur-sm border-2 border-primary/10 overflow-hidden">
-      <ins
-        className="adsbygoogle"
-        style={{ display: 'block' }}
-        data-ad-client={adClient}
-        data-ad-slot={adSlot}
-        data-ad-format="auto"
-        data-full-width-responsive="true"
-      ></ins>
-    </Card>
+    <Card 
+      ref={adRef}
+      className="mt-8 w-full max-w-xs sm:max-w-sm text-center rounded-2xl bg-card/50 backdrop-blur-sm border-2 border-primary/10 overflow-hidden min-h-[250px] flex items-center justify-center"
+    />
   );
 }
